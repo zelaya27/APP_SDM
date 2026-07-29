@@ -145,11 +145,11 @@
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td><input type="number" class="m-sec" value="${m.secuencia || ''}" required></td>
-                <td><input type="text" class="m-man" list="lista-maniobras" value="${m.maniobra || ''}" required oninput="this.value = this.value.toUpperCase()"></td>
-                <td><input type="text" class="m-equ" list="lista-equipos" value="${m.equipo || ''}" required oninput="this.value = this.value.toUpperCase()" onchange="autocompletarDireccion(this)"></td>
-                <td><textarea class="m-dir" required oninput="this.value = this.value.toUpperCase()">${m.direccion || ''}</textarea></td>
-                <td><textarea class="m-ope" required oninput="this.value = this.value.toUpperCase()">${m.operacion_a_ejecutar || ''}</textarea></td>
-                <td><input type="text" class="m-per" list="lista-personal" value="${m.personal_que_ejecutara || ''}" required oninput="this.value = this.value.toUpperCase()"></td>
+                <td><input type="text" class="m-man" list="lista-maniobras" value="${m.maniobra || ''}" required></td>
+                <td><input type="text" class="m-equ" list="lista-equipos" value="${m.equipo || ''}" required onchange="autocompletarDireccion(this)"></td>
+                <td><textarea class="m-dir" required>${m.direccion || ''}</textarea></td>
+                <td><textarea class="m-ope" required>${m.operacion_a_ejecutar || ''}</textarea></td>
+                <td><input type="text" class="m-per" list="lista-personal" value="${m.personal_que_ejecutara || ''}" required></td>
                 <td><input type="time" class="m-hor" value="${m.hora_de_ejecucion || ''}" required></td>
                 <td><button type="button" class="btn-remove" onclick="eliminarFila(this)"><i class="fas fa-trash"></i></button></td>
             `;
