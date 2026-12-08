@@ -1,5 +1,5 @@
 const CONFIG = {
-    URL_APPS_SCRIPT: 'https://script.google.com/macros/s/AKfycbyXU4GvJvN3j0iWqIqvU22vt896YtUznY8ntGHbcOMWVZicTPQa2n41VF-US3FJR_wW/exec'
+    URL_APPS_SCRIPT: 'https://script.google.com/macros/s/AKfycbxAdwBK-E6-S4vWxPh9QWS5SZb0g98V530x9bJCd5FVTniMA2GBaIH92f2PL_INXsHm/exec'
 };
 function normalizarDatos(datos) {
     const limpios = {};
