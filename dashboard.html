@@ -1208,24 +1208,58 @@ async function exportarConsultaMecep(boton) {
             }
         }
 
+
 async function exportarAvisos(boton) {
     const textoOriginal = boton ? boton.innerHTML : "";
+
     if (boton) {
         boton.disabled = true;
         boton.innerHTML = "Procesando...";
     }
 
-    const filasVisibles = document.querySelectorAll('#tabla-body tr:not([style*="display: none"])');
+    // Obtener únicamente las filas visibles de la tabla
+    const filasVisibles = document.querySelectorAll(
+        '#tabla-body tr:not([style*="display: none"])'
+    );
+
     const ids = [];
 
     filasVisibles.forEach(tr => {
-        const id = tr.getAttribute('data-id') || (tr.cells[0] ? tr.cells[0].innerText : null);
-        if (id) ids.push(id.toString());
+
+        // Obtener el estado seleccionado en pantalla
+        const selectorEstado = tr.querySelector('.estado-select');
+
+        // Ignorar filas sin registro válido
+        if (!selectorEstado) return;
+
+        const estado = (selectorEstado.value || "")
+            .toString()
+            .trim()
+            .toUpperCase();
+
+        // Exportar exclusivamente PROGRAMADO
+        if (estado !== "PROGRAMADO") return;
+
+        // Obtener ID del registro
+        const id = (
+            tr.getAttribute('data-id') ||
+            tr.cells[0]?.innerText ||
+            ""
+        ).toString().trim();
+
+        if (id) ids.push(id);
     });
 
-    if (ids.length === 0) {
-        alert("No hay datos visibles para exportar");
-        if (boton) { boton.disabled = false; boton.innerHTML = textoOriginal; }
+    // Evitar IDs duplicados
+    const idsUnicos = [...new Set(ids)];
+
+    if (idsUnicos.length === 0) {
+        alert("No hay solicitudes PROGRAMADAS visibles para exportar.");
+
+        if (boton) {
+            boton.disabled = false;
+            boton.innerHTML = textoOriginal;
+        }
         return;
     }
 
@@ -1234,8 +1268,8 @@ async function exportarAvisos(boton) {
             method: 'POST',
             mode: 'cors',
             body: JSON.stringify({
-                action: 'exportarAvisos', 
-                idsVisibles: ids
+                action: 'exportarAvisos',
+                idsVisibles: idsUnicos
             })
         });
 
@@ -1244,11 +1278,14 @@ async function exportarAvisos(boton) {
         if (res.status === "ÉXITO") {
             window.open(res.url, '_blank');
         } else {
-            alert("Error en el servidor: " + (res.error || "Desconocido"));
+            alert("Error en el servidor: " +
+                (res.error || res.message || "Desconocido"));
         }
+
     } catch (e) {
         console.error(e);
         alert("Error de conexión al exportar.");
+
     } finally {
         if (boton) {
             boton.disabled = false;
@@ -1256,6 +1293,7 @@ async function exportarAvisos(boton) {
         }
     }
 }
+
         
         function cerrarSesion() {
             sessionStorage.clear();
